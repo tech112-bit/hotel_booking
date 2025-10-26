@@ -1,0 +1,21 @@
+RewriteEngine On
+
+# Serve existing files and directories as-is
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route everything else to index.php
+RewriteRule ^ index.php [L]
+
+# CORS for dev (Vite) - requires mod_headers
+<IfModule mod_headers.c>
+  SetEnvIf Origin "^http://localhost:5173$" AccessControlAllowOrigin=$0
+  Header set Access-Control-Allow-Origin "%{AccessControlAllowOrigin}e" env=AccessControlAllowOrigin
+  Header set Vary "Origin"
+  Header set Access-Control-Allow-Credentials "true"
+  Header set Access-Control-Allow-Headers "Content-Type"
+  Header set Access-Control-Allow-Methods "GET,POST,OPTIONS"
+</IfModule>
+
+

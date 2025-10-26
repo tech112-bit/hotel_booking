@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Hotel Booking</title>
+  <link rel="stylesheet" href="../src/css/base.css">
+  <meta name="description" content="Search and book hotels easily.">
+  <meta name="google-signin-client_id" content="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <header class="container">
+    <h1>Online Hotel Booking</h1>
+    <nav>
+      <a href="#/dashboard">Dashboard</a>
+      <a href="#/hotels" style="margin-left:12px;">Hotels</a>
+      <a href="#/admin" style="margin-left:12px;">Admin</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section>
+      <p id="health">Checking backend...</p>
+      <div id="app"></div>
+      <div id="googleSignIn" style="margin-top:16px;"></div>
+      <pre id="userInfo" style="display:none; background:#111; color:#9f9; padding:8px; border-radius:6px;"></pre>
+    </section>
+  </main>
+  <script type="module" src="../src/js/main.js"></script>
+  
+</body>
+</html>
+
